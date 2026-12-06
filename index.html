@@ -3,26 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="DMP-OTSA">
+        content="DMP-OTSA (IROS 2024): robust precision landing of a quadrotor on stationary and moving targets using online temporal scaling adaptation of dynamic movement primitives.">
   <meta name="keywords" content="Drones, Adaptive trajectory planning, Dynamic
 movement primitives, Precision Landing">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DMP-OTSA: Robust Precision Landing of a Quadrotor with Online Temporal Scaling Adaptation of Dynamic Movement Primitives</title>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
+    window.MathJax = {
+      output: { displayOverflow: 'linebreak', linebreaks: { inline: false, width: '100%' } }
+    };
   </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
         rel="stylesheet">
@@ -34,7 +25,75 @@ movement primitives, Precision Landing">
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/favicon.svg">
+  <style>
+    /* Video: keep 16:9 and fit any screen width */
+    .video-wrapper { position: relative; width: 100%; max-width: 800px; margin: 0 auto; aspect-ratio: 16 / 9; }
+    .video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    /* Long display equations scroll sideways inside their own box instead of widening the page */
+    mjx-container[display="true"] { display: block; overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 2px 0; }
+    /* Teaser image fits the screen */
+    .teaser-img { width: 100%; max-width: 800px; height: auto; display: block; margin: 0 auto; }
+    .affiliations { margin-top: .4rem; color: #555; }
+    .affiliations .author-block { display: inline-block; margin: 0 .5rem; }
+    .venue { margin-top: .6rem; font-weight: 600; color: #363636; }
+    .teaser-caption { max-width: 800px; margin: .75rem auto 0; font-size: .95rem; color: #555; text-align: left; }
+    #BibTeX pre { white-space: pre; overflow-x: auto; font-size: .85rem; }
+    .copy-btn { float: right; margin-top: .3rem; }
+    .method-diagram { max-width: 720px; margin: 1.5rem auto; }
+    .method-diagram svg { width: 100%; height: auto; display: block; }
+    .method-diagram .diag-tall { display: none; max-width: 360px; margin: 0 auto; }
+    @media (max-width: 600px) {
+      .method-diagram .diag-wide { display: none; }
+      .method-diagram .diag-tall { display: block; }
+    }
+    .method-diagram figcaption, .eq-note { font-size: .95rem; color: #555; }
+    .method-diagram figcaption { text-align: center; margin-top: .5rem; }
+    .erratum { margin: 1.25rem 0; }
+    .analysis .result { border-left: 3px solid #1a62c7; background: #f7f9fc; padding: .85rem .8rem .2rem; margin: 1.75rem 0 .6rem; border-radius: 3px; }
+    .analysis .result p { margin-bottom: .6rem; }
+    .analysis .result .rlabel { font-weight: 700; }
+    .analysis .result .name { font-style: italic; }
+    .analysis .result-list { margin-top: 0; margin-bottom: .6rem; }
+    .analysis details.proof { margin: .25rem 0 1.5rem; }
+    .analysis details.proof summary { cursor: pointer; color: #1a62c7; font-weight: 600; font-size: .95rem; }
+    .analysis .proof-body { border-left: 2px solid #ddd; padding: .4rem 0 .1rem .75rem; margin-top: .5rem; font-size: .95rem; }
+    .analysis .notation td { padding: .3rem .6rem; border: none; vertical-align: top; }
+    .analysis .notation td:first-child { white-space: nowrap; }
+    .analysis .prelim-h { font-size: 1.05rem; font-weight: 700; color: #363636; margin: 1.4rem 0 .5rem; }
+    .analysis dl.assumptions dt { font-weight: 700; margin-top: .6rem; }
+    .analysis dl.assumptions dd { margin: .2rem 0 0 1.25rem; }
+    .analysis .proof-body p { margin-bottom: .7rem; }
+    .analysis .step { font-weight: 700; color: #363636; }
+    .analysis .roadmap li, .analysis .remarks li { margin-bottom: .45rem; }
+    html { scroll-behavior: smooth; }
+    [id] { scroll-margin-top: 12px; }
+    .page-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem .5rem; padding: .6rem 1rem 1rem; border-bottom: 1px solid #eee; margin-bottom: .5rem; }
+    .page-toc a { padding: .3rem .8rem; border: 1px solid #dbdbdb; border-radius: 999px; color: #363636; font-size: .95rem; }
+    .page-toc a:hover, .page-toc a:focus-visible { border-color: #1a62c7; color: #1a62c7; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    .otsa-sim { border: 1px solid #e3e3e3; border-radius: 6px; padding: 1rem; margin: 1.5rem 0 2rem; }
+    .otsa-sim .sim-intro, .otsa-sim .sim-note { font-size: .95rem; color: #444; }
+    .otsa-sim .sim-note { font-size: .82rem; color: #777; margin-top: .6rem; }
+    .sim-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; margin-top: .75rem; }
+    .sim-view canvas { width: 100%; height: 300px; display: block; background: #fafbfc; border-radius: 4px; }
+    .sim-plots canvas { width: 100%; height: 96px; display: block; }
+    .sim-plot-label { font-size: .82rem; color: #555; margin: .1rem 0 .1rem; }
+    .sim-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: #555; margin-top: .4rem; }
+    .sim-legend .lg { display: inline-block; width: 16px; height: 0; vertical-align: middle; margin-right: .35rem; border-top: 3px solid; }
+    .lg-path { border-top: 2px dashed #9aa5b1 !important; } .lg-plan { width: 10px !important; height: 10px !important; border: 0 !important; border-radius: 50%; background: #1a62c7; } .lg-drone { border-color: #363636; }
+    .sim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .9rem; }
+    .sim-controls .button { min-height: 44px; }
+    .sim-toggle { display: inline-flex; align-items: center; gap: .4rem; margin-left: .25rem; font-size: .95rem; min-height: 44px; cursor: pointer; }
+    .sim-toggle input { width: 18px; height: 18px; }
+    .sim-val { font-family: ui-monospace, Menlo, Consolas, monospace; color: #363636; }
+    @media (max-width: 700px) { .sim-grid { grid-template-columns: minmax(0, 1fr); } .sim-view canvas { height: 240px; } }
+    @media (max-width: 768px) {
+      .section { padding: 2rem 1rem; }
+      .hero-body { padding: 2rem 1rem; }
+      .publication-title { font-size: 1.6rem !important; }
+      .content.has-text-justified { text-align: left !important; }
+    }
+  </style>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
@@ -52,18 +111,20 @@ movement primitives, Precision Landing">
           <h1 class="title is-2 publication-title">Robust Precision Landing of a Quadrotor with Online Temporal Scaling Adaptation of Dynamic Movement Primitives</h1>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              <a href="https://palmkongkiat.com/">Kongkiat Rothomphiwat</a>,</span>
+              <a href="https://palmkongkiat.wordpress.com/">Kongkiat Rothomphiwat</a><sup>1</sup>,</span>
+            <span class="author-block">Prakarn Jaroonsorn<sup>2</sup>,</span>
+            <span class="author-block">Pakpoom Kriengkomol<sup>2</sup>,</span>
             <span class="author-block">
-                Prakarn Jaroonsorn,</span>
-              <span class="author-block">
-                  Pakpoom Kriengkomolt,</span>
-            <span class="author-block">
-              <a href="https://manoonpong.com/">Poramate Manoonpong</a></span>
+              <a href="https://manoonpong.com/">Poramate Manoonpong</a><sup>1,3</sup></span>
           </div>
 
-          <div class="is-size-5 publication-authors">
-            <span class="author-block">Vidyasirimedhi Institute of Science & Technology, Rayong, Thailand</span>
+          <div class="is-size-6 publication-authors affiliations">
+            <span class="author-block"><sup>1</sup>Vidyasirimedhi Institute of Science &amp; Technology (VISTEC), Thailand</span>
+            <span class="author-block"><sup>2</sup>AI and Robotics Ventures (ARV), Thailand</span>
+            <span class="author-block"><sup>3</sup>SDU Biorobotics, University of Southern Denmark</span>
           </div>
+
+          <div class="venue">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2024</div>
 
            <div class="column has-text-centered">
             <div class="publication-links">
@@ -76,7 +137,27 @@ movement primitives, Precision Landing">
                   </span>
                   <span>Paper</span>
                 </a>
-              </span>        
+              </span>
+              <!-- Video Link. -->
+              <span class="link-block">
+                <a href="https://www.youtube.com/watch?v=Hq5lKfJByrA"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span>
+              <!-- BibTeX Link. -->
+              <span class="link-block">
+                <a href="#BibTeX"
+                   class="button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-quote-right"></i>
+                  </span>
+                  <span>BibTeX</span>
+                </a>
+              </span>
             </div>
           </div>
         </div>
@@ -85,29 +166,39 @@ movement primitives, Precision Landing">
   </div>
 </section>
 
+<nav class="page-toc" aria-label="Page contents">
+  <a href="#abstract">Abstract</a>
+  <a href="#video">Video</a>
+  <a href="#method">Method</a>
+  <a href="#stability">Stability Analysis</a>
+  <a href="#BibTeX">BibTeX</a>
+</nav>
+
 <section class="hero teaser">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <img src="./static/images/movobjReal19_2.JPG" alt="Centered Image" style="max-width: 90%; height: auto;">
-            <!--       <h2 class="subtitle has-text-centered">
-              <span class="dnerf">Nerfies</span> turns selfie videos from your phone into
-              free-viewpoint
-              portraits.
-            </h2> -->
+            <figure>
+              <img class="teaser-img" src="./static/images/movobjReal19_2.JPG"
+                   alt="Long-exposure composite of a quadrotor landing on a moving ground target in an indoor flight arena, with the flight path drawn in green and an external disturbance marked by a red arrow">
+              <figcaption class="teaser-caption">
+                Real-world experiment: the quadrotor lands on a moving ground target while an external disturbance pushes it off its planned path.
+                DMP-OTSA slows the planned trajectory when the tracking error grows, then speeds it up again once the drone recovers.
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-<!-- </section>
+</section>
 
-<section class="section"> -->
+<section class="section">
   <div class="container is-max-desktop">
     <!-- Abstract. -->
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
+        <h2 class="title is-3" id="abstract">Abstract</h2>
         <div class="content has-text-justified">
           <p>
             In this work, we address the challenges of robust
@@ -133,11 +224,10 @@ movement primitives, Precision Landing">
     <!-- Paper video. -->
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">Video</h2>
-        <iframe width="800" height="450" src="https://www.youtube.com/embed/Hq5lKfJByrA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        <!-- <video width="800" height="450" controls>
-          <source src="https://www.manoonpong.com/DMP-OTSA/video.mp4" type="video/mp4">
-        </video> -->
+        <h2 class="title is-3" id="video">Video</h2>
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/Hq5lKfJByrA" title="DMP-OTSA experiment video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
       </div>
     </div>
     <!--/ Paper video. -->
@@ -145,256 +235,514 @@ movement primitives, Precision Landing">
 </section>
 
 
-  <section class="section">
+
+<section class="section" id="method">
   <div class="container is-max-desktop">
-
-      <div class="column is-full-width">
-        <h2 class="title is-3">Stability Analysis</h2>
-        <div class="content has-text-justified">
-          <p>The stability analysis is separated into two parts, which include:</p>
-
-          <p><strong>1. Stability of Trajectory Adaptation:</strong> Prove that the adaptation mechanism adjusts the trajectory in response to errors and goal changes, ensuring that the trajectory remains effective and feasible.</p>
-
-          <p><strong>2. Overall System Stability:</strong> Demonstrate that the entire system, including the trajectory adaptation, is stable and converges to the desired state, ensuring robustness and precision in performance.</p>
-         
-        </div>
-
-        <h2 class="title is-5">System Description</h2>
-        <div class="content has-text-justified">
-          <p>The key equations governing the system are:</p>
-
-          <p><strong>
-          Transformation system:
-          </strong></p>
-      
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Method at a Glance</h2>
+        <div class="content">
           <p>
-          \[
-          \tau\dot{z} = (1 - s) \alpha_y \left( \beta_y (g - y) + \tau ( \dot{g} - \dot{y} ) \right) + \Omega,
-          \]
-          </p> 
-
-          <p>
-            \[
-            \Omega =  \text{diag} \left( g - y_0 \right) f(s),
-            \]
-            </p> 
-      
-          <p>
-          \[
-          \tau \dot{ y} = z,
-          \]
-          </p>
-      
-          <p>
-          \[
-          \tau \dot{s} = - \alpha_x s,
-          \]
-          </p>
-      
-          <p><strong>
-          Temporal scaling adaptation law:
-          </strong></p>
-      
-          <p>
-          \[
-          \dot{\tau} = -\kappa_{\tau}(\tau-\tau_{g}) + \dot{\tau_{g}},
-          \]
-          </p>
-      
-          <p>
-          \[
-          \tau_{g} = \frac{\big\|g - y_{0} \big\|}{\big\|g_{d} - y_{0,d} \big\|}\tau_{d} + k_{c}e_{t}^2,
-          \]
-          </p>
-
-          <p><strong>
-            Error Dynamics:
-          </strong></p>
-      
-          <p>
-          \[
-          e_{t} = (1-\alpha_{e})\big|y_{s}-y\big| - \alpha_{e}e_{t-1}.
-          \]
-          </p>
-
-        </div>
-
-        <h2 class="title is-5">Stability Analysis Assumptions</h2>
-        <div class="content has-text-justified">
-        <p>
-          We assume the controller is contracting, meaning that small deviations from the desired trajectory should decay over time. The adaptation mechanism slows down the evolution of the trajectory to allow for error correction.
-        </p>
-
-        </div>
-        
-        <h2 class="title is-4">1. Stability of Trajectory Adaptation</h2>
-        <div class="content has-text-justified">
-
-        <h2 class="title is-5">1.1 Tracking Error Dynamics</h2>
-        <div class="content has-text-justified">
-        <p>
-          The tracking error \( e_t \) is governed by:
-        </p>
-        <p>
-          \[
-          e_{t} = (1-\alpha_{e})\big|y_{s}-y\big| - \alpha_{e}e_{t-1}
-          \]
-          </p>
-
-        <p>
-          This equation is a low-pass filter that smooths out the effect of rapid changes in tracking error. The term \(\big|y_{s}-y\big|\) represents the deviation of the quadrotor’s state from the desired trajectory. As long as \(y_s \) deviates significantly from \(y \), \(e_t\) will increase.</p>
-        </div>
-        
-        <h2 class="title is-5">1.2 Temporal Scaling and Stability</h2>
-        <div class="content has-text-justified">
-        <p>
-          The temporal scaling adaptation law:
-        </p>
-        <p>
-          \[
-          \dot{\tau} = -\kappa_{\tau}(\tau-\tau_{g}) + \dot{\tau_{g}}
-          \]
-          </p>
-      
-          <p>
-          \[
-          \tau_{g} = \frac{\big\|g - y_{0} \big\|}{\big\|g_{d} - y_{0,d} \big\|}\tau_{d} + k_{c}e_{t}^2
-          \]
-          </p>
-
-          <p>
-            Shows that as \( e_t \) increases, \( \tau_g \) increases, which in turn increases \( \tau \). Since \( \tau \) represents the timescale of the trajectory evolution, a larger \( \tau \) means the system slows down, giving more time for the error \( e_t \) to decay.
+            The landing trajectory is generated by a <strong>dynamic movement primitive (DMP)</strong> learned from a demonstration.
+            Its speed is set by one number, the <strong>temporal scaling</strong> \( \tau \): a larger \( \tau \) means a slower trajectory.
+            DMP-OTSA adjusts \( \tau \) online. If a disturbance pushes the drone away from the planned path, the tracking error grows,
+            \( \tau \) increases and the plan slows down so the drone can catch up. When the error shrinks, \( \tau \) returns to its nominal value.
+            Because only the timing changes, the <em>shape</em> of the path stays the same and the speed changes smoothly, without jumps.
           </p>
         </div>
 
-        <h2 class="title is-5">1.3 Contraction Mapping</h2>
-        <div class="content has-text-justified">
-          <p>      For stability, we need to show that the system forms a contraction mapping, meaning that the difference between two states in successive iterations decreases:</p>
-          <p>
-            \[
-            \| e_{t+1} \| < \| e_t \|
-            \]
-        </p>
-        <p>
-            Given the low-pass filter dynamics:
-        </p>
-        <p>
-            \[
-            \| e_{t+1} \| = \left\| (1 - \alpha_e) |y_{s}-y\big| - \alpha_e e_t \right\|
-            \]
-        </p>
-        <p>
-            As long as \( \alpha_e \) is chosen such that \( 0 < \alpha_e < 1 \) and the controller is contracting, the error \( e_t \) will reduce over time.
-        </p>
+        <figure class="method-diagram">
+          <svg class="diag-wide" viewBox="0 0 720 250" role="img" aria-labelledby="diagTitle">
+            <title id="diagTitle">DMP-OTSA closed loop: the DMP planner sends the desired position to the controller and drone; the tracking error is filtered and used to update the temporal scaling, which feeds back into the planner.</title>
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+              </marker>
+            </defs>
+            <g font-family="Noto Sans, Arial, sans-serif" font-size="15" text-anchor="middle">
+              <rect x="10" y="30" width="150" height="64" rx="10" fill="#e8f0fe" stroke="#1a62c7" stroke-width="2"/>
+              <text x="85" y="58" font-weight="bold">DMP planner</text>
+              <text x="85" y="80" font-size="13">goal g, speed 1/τ</text>
+
+              <rect x="285" y="30" width="150" height="64" rx="10" fill="#f5f5f5" stroke="#555" stroke-width="2"/>
+              <text x="360" y="58" font-weight="bold">Controller</text>
+              <text x="360" y="80" font-size="13">position tracking</text>
+
+              <rect x="560" y="30" width="150" height="64" rx="10" fill="#f5f5f5" stroke="#555" stroke-width="2"/>
+              <text x="635" y="58" font-weight="bold">Quadrotor</text>
+              <text x="635" y="80" font-size="13">position y_s</text>
+
+              <rect x="410" y="160" width="190" height="64" rx="10" fill="#fff4e5" stroke="#d9822b" stroke-width="2"/>
+              <text x="505" y="188" font-weight="bold">Error filter</text>
+              <text x="505" y="210" font-size="13">e_t from ‖y_s − y‖</text>
+
+              <rect x="120" y="160" width="210" height="64" rx="10" fill="#e9f7ef" stroke="#2e8b57" stroke-width="2"/>
+              <text x="225" y="188" font-weight="bold">Temporal scaling</text>
+              <text x="225" y="210" font-size="13">τ_g from goal + e_t ; τ → τ_g</text>
+
+              <line x1="160" y1="62" x2="283" y2="62" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+              <text x="222" y="52" font-size="13">desired y</text>
+              <line x1="435" y1="62" x2="558" y2="62" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+              <text x="497" y="52" font-size="13">thrust, attitude</text>
+              <path d="M635,94 L635,192 L602,192" fill="none" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+              <line x1="410" y1="192" x2="332" y2="192" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+              <text x="371" y="182" font-size="13">e_t</text>
+              <path d="M120,192 L60,192 L60,96" fill="none" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+              <text x="40" y="150" font-size="13">τ</text>
+            </g>
+          </svg>
+          <svg class="diag-tall" viewBox="0 0 360 400" role="img" aria-label="DMP-OTSA closed loop, vertical layout">
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+              </marker>
+            </defs>
+            <g font-family="Noto Sans, Arial, sans-serif" font-size="15" text-anchor="middle">
+              <rect x="10" y="10" width="160" height="62" rx="10" fill="#e8f0fe" stroke="#1a62c7" stroke-width="2"/>
+              <text x="90" y="37" font-weight="bold">DMP planner</text>
+              <text x="90" y="58" font-size="13">goal g, speed 1/τ</text>
+
+              <rect x="10" y="165" width="160" height="62" rx="10" fill="#f5f5f5" stroke="#555" stroke-width="2"/>
+              <text x="90" y="192" font-weight="bold">Controller</text>
+              <text x="90" y="213" font-size="13">position tracking</text>
+
+              <rect x="10" y="320" width="160" height="62" rx="10" fill="#f5f5f5" stroke="#555" stroke-width="2"/>
+              <text x="90" y="347" font-weight="bold">Quadrotor</text>
+              <text x="90" y="368" font-size="13">position y_s</text>
+
+              <rect x="190" y="320" width="160" height="62" rx="10" fill="#fff4e5" stroke="#d9822b" stroke-width="2"/>
+              <text x="270" y="347" font-weight="bold">Error filter</text>
+              <text x="270" y="368" font-size="13">e_t from ‖y_s − y‖</text>
+
+              <rect x="190" y="165" width="160" height="62" rx="10" fill="#e9f7ef" stroke="#2e8b57" stroke-width="2"/>
+              <text x="270" y="192" font-weight="bold">Temporal scaling</text>
+              <text x="270" y="213" font-size="13">τ follows τ_g(goal, e_t)</text>
+
+              <line x1="90" y1="72" x2="90" y2="163" stroke="#444" stroke-width="2" marker-end="url(#arr2)"/>
+              <text x="98" y="122" font-size="13" text-anchor="start">desired y</text>
+              <line x1="90" y1="227" x2="90" y2="318" stroke="#444" stroke-width="2" marker-end="url(#arr2)"/>
+              <text x="98" y="277" font-size="13" text-anchor="start">commands</text>
+              <line x1="170" y1="351" x2="188" y2="351" stroke="#444" stroke-width="2" marker-end="url(#arr2)"/>
+              <line x1="270" y1="320" x2="270" y2="229" stroke="#444" stroke-width="2" marker-end="url(#arr2)"/>
+              <text x="285" y="280" font-size="13" text-anchor="start">e_t</text>
+              <path d="M270,165 L270,41 L172,41" fill="none" stroke="#444" stroke-width="2" marker-end="url(#arr2)"/>
+              <text x="285" y="105" font-size="13" text-anchor="start">τ</text>
+            </g>
+          </svg>
+          <figcaption>Closed loop of DMP-OTSA. A disturbance increases the tracking error, which increases \( \tau \) and slows the planned trajectory.</figcaption>
+        </figure>
+
+        <div class="otsa-sim" id="sim">
+          <h3 class="title is-5">See the adaptation at work</h3>
+          <p class="sim-intro">
+            Press <strong>Push</strong> during the landing to knock the drone off its path.
+            With adaptation on, \( \tau \) rises, the plan waits on the same path, and the landing resumes once the drone has caught up.
+            Turn adaptation off to compare.
+          </p>
+          <div class="sim-grid">
+            <div class="sim-view">
+              <canvas id="simScene" aria-label="Side view of the landing: learned path, planned position and drone"></canvas>
+              <div class="sim-legend">
+                <span><i class="lg lg-path"></i>learned path</span>
+                <span><i class="lg lg-plan"></i>plan \( y \)</span>
+                <span><i class="lg lg-drone"></i>drone \( y_s \)</span>
+              </div>
+              <div class="sim-controls">
+                <button type="button" class="button is-link is-rounded" id="simPlay">Play</button>
+                <button type="button" class="button is-danger is-rounded" id="simPush" disabled>Push</button>
+                <button type="button" class="button is-rounded" id="simReset">Restart</button>
+                <label class="sim-toggle"><input type="checkbox" id="simAdapt" checked> Adaptation</label>
+              </div>
+            </div>
+            <div class="sim-plots">
+              <div class="sim-plot-label">Filtered tracking error \( e_t \) <span class="sim-val" id="simErrVal">= 0.000 m</span></div>
+              <canvas id="simErr" aria-label="Filtered tracking error over time"></canvas>
+              <div class="sim-plot-label">Temporal scaling \( \tau \) <span class="sim-val" id="simTauVal">= 5.00 s</span></div>
+              <canvas id="simTau" aria-label="Temporal scaling tau over time"></canvas>
+              <div class="sim-plot-label">Phase \( s \) <span class="sim-val" id="simPhaseVal">= 1.00</span></div>
+              <canvas id="simPhase" aria-label="Phase variable over time, with the undisturbed phase dashed"></canvas>
+            </div>
+          </div>
+          <p class="sim-note">
+            Simplified 2-D simulation of (17)–(23) with the gains of the paper. The forcing term is learned from a minimum-jerk demonstration,
+            and the drone is modelled as a double integrator with a saturated PD position controller. The push is an external force applied for 0.4 s.
+          </p>
         </div>
 
-        <h2 class="title is-5">1.4 Conclusion</h2>
-        <div class="content has-text-justified">
-        <p>
-          By increasing \( \tau \) in response to large tracking errors (due to strong perturbations), the system effectively slows down the evolution of the desired trajectory, allowing time for the error to decay. The combination of the low-pass filter and temporal scaling adaptation contributes to the stability of the system. Thus, under the assumption that the controller is contracting and \( \alpha_e \) is properly tuned, the system can be shown to stabilize around the desired trajectory, ensuring that the error \( e_t \) decreases over time.
-        </p>
+        <div class="content">
+          <h3 class="title is-5">1. Trajectory generator (DMP)</h3>
+          <p>
+            \[ \tau\dot{z} = (1 - s)\,\alpha_y\big(\beta_y (g - y) + \tau(\dot{g} - \dot{y})\big) + \Omega, \tag{17} \]
+            \[ \Omega = \operatorname{diag}(g - y_0)\, f(s), \tag{18} \]
+            \[ \tau\dot{y} = z, \tag{19} \]
+            \[ \tau\dot{s} = -\alpha_x s . \tag{20} \]
+          </p>
+          <p class="eq-note">
+            \( y \) is the planned position and \( z \) its scaled velocity, \( y_0 \) the start position, \( g \) the (possibly moving) landing target and \( f(s) \) the learned shape of the landing path.
+            \( \alpha_y \) and \( \beta_y \) are the spring and damping gains, and \( \alpha_x \) is the decay rate of the phase.
+            The phase \( s \) runs from 1 to 0, and \( \tau \) stretches or compresses time for all three equations at once.
+          </p>
 
-      <h2 class="title is-4">2. Overall System Stability</h2>
-      <div class="content has-text-justified">
+          <h3 class="title is-5">2. Temporal scaling adaptation</h3>
+          <p>
+            \[ \dot{\tau} = -\kappa_{\tau}(\tau - \tau_{g}) + \dot{\tau}_{g}, \tag{21} \]
+            \[ \tau_{g} = \frac{\lVert g - y_{0} \rVert}{\lVert g_{d} - y_{0,d} \rVert}\,\tau_{d} + k_{c}\,e_{t}^{2}. \tag{22} \]
+          </p>
+          <p class="eq-note">
+            Here \( \tau_d \), \( g_d \) and \( y_{0,d} \) are the duration, goal and start position of the demonstration, \( \kappa_\tau \) is the adaptation rate and \( k_c \) the error gain.
+            The target \( \tau_g \) has two parts: the first scales the demonstrated duration \( \tau_d \) to the current distance to the goal,
+            the second adds extra time when the tracking error \( e_t \) is large. \( \tau \) follows \( \tau_g \) smoothly with rate \( \kappa_\tau \),
+            so the speed of the plan never jumps. In the experiments the goal distance \( \lVert g - y_0 \rVert \) in (22) is limited to \( [d_{\min}, d_{\max}] \).
+          </p>
 
-        <h2 class="title is-5">2.1 Lyapunov Function Definition</h2>
-        <p>
-            To analyze the stability of the system, we define a Lyapunov candidate function that encompasses the energy of the system. The Lyapunov function is chosen as:
-        </p>
-        <p>
-          \[
-            V(\tau, z, s, e_t) = \frac{1}{2} (\tau - \tau_g)^2 + \frac{1}{2} z^2 + \frac{1}{2} s^2 + \frac{1}{2} e_t^2.
-          \]
-        </p>
-        <p>
-            This function captures the deviation of the temporal scaling \( \tau \) from its reference \( \tau_g \), the system state \( z \), the scaling variable \( s \), and the tracking error \( e_t \).
-        </p>
-    
-        <h2 class="title is-5">2.2 Time Derivative of the Lyapunov Function</h2>
-        <p>
-            To prove stability, we compute the time derivative of \( V(\tau, z, s, e_t) \):
-        </p>
-        <p>
-          \[
-           \dot{V}(\tau, z, s, e_t) = (\tau - \tau_g) \dot{\tau} + z \dot{z} + s \dot{s} + e_t \dot{e}_t.
-          \]
-        </p>
-        <p>
-            Substituting the system dynamics into \( \dot{V} \):
-        </p>
-        <p>
-          \[
-            \dot{\tau} = -\kappa_\tau (\tau - \tau_g) + \dot{\tau}_g,
-          \]
-        </p>
-        <p>
-          \[
-            \dot{z} =\frac{(1 - s) \alpha_y (\beta_y (g - y) + \tau ( \dot{g} - \dot{y} )) + \Omega}{\tau},
-          \]
-        </p>
-        <p>
-          \[
-           \dot{s} = -\frac{\alpha_x s}{ \tau},
-          \]
-        </p>
-        <p>
-          \[
-             \dot{e}_t \approx -\alpha_e e_t
-          \]
-        </p>
-        <p>
-            The time derivative of \( V(\tau, y, e_t) \) becomes:
-        </p>
-        <p>
-          \[
-             \dot{V} = (\tau - \tau_g) \left( -\kappa_\tau (\tau - \tau_g) + \dot{\tau}_g \right) + z\frac{ (1 - s) \alpha_y (\beta_y (g - y) + \tau ( \dot{g} - \dot{y} )) + \Omega}{\tau} - \frac{\alpha_x s^2}{\tau} -\alpha_e e_t^2.
-          \]
-        </p>
-    
-        <h2 class="title is-5">2.3 Negative Definiteness of \( \dot{V} \)</h2>
-        <p>
-            We now analyze the individual terms:
-        </p>
-        <p>
-        <ui>
-        <li>
-            The term \( (\tau - \tau_g) (-\kappa_\tau (\tau - \tau_g)) \) is non-positive as long as \( \kappa_\tau > 0 \) and \( T_g \) must be bounded.
-        </li>
-        <li>
-            The term \( z \cdot \dot{z} \) depends on the system dynamics and can be non-positive under proper \( \alpha_y\) and \(\beta_y \).
-        </li>
-        <li>
-            The term \( -\frac{\alpha_x s^2}{ \tau} \) is non-positive as \( \alpha_x > 0 \) and \( \tau > 0 \).
-        </li>
-        <li>
-            The tracking error term \( e_t \cdot \dot{e}_t \) is also non-positive if \( 0 < \alpha_e < 1 \) and \( |y_s-y| \) contracting (from above assumption).
-        </li>
-       </ui></p>
-        <p>
-            Thus, with appropriate design of the controller parameters, \( \dot{V} \) can be made negative definite. This implies that \( V(\tau, z, s, e_t) \) decreases over time, leading to the conclusion that the system is stable and converges to the desired trajectory.
-            The negative definiteness of \( \dot{V} \) implies that the system's energy decreases over time, leading to global asymptotic stability.
-    
-        <h2 class="title is-5">2.4 Conclusion</h2>
-        <p>
-            Through the Lyapunov-based stability analysis, we have shown that the proposed online adaptive trajectory planning approach with temporal scaling is globally asymptotically stable. This implies that the system can effectively detect and correct deviations caused by disturbances, ensuring that the quadrotor follows the desired trajectory, and that disturbances are mitigated over time. This analysis confirms that the system's state \( y_s \) controlled by the controller will converge globally asymptotically, thereby solving the disturbance problem and ensuring robust precision landing maneuvers.
-        </p>
+          <h3 class="title is-5">3. Tracking error filter</h3>
+          <p>
+            \[ e_{t} = (1-\alpha_{e})\,\lVert y_{s} - y \rVert + \alpha_{e}\, e_{t-1}. \tag{23} \]
+          </p>
+          <p class="eq-note">
+            \( y_s \) is the measured drone position and \( 0 \lt \alpha_e \lt 1 \) is the filter weight. The filter is a moving average of the distance between the drone and the plan,
+            so short noise spikes do not change the speed, but a sustained deviation does.
+          </p>
+
+          <div class="notification is-warning is-light erratum">
+            <strong>Correction to the paper:</strong> Eqs. (6) and (23) of the published paper are printed with a minus sign,
+            \( -\alpha_e e_{t-1} \). The correct form is (23) above, with a plus sign. It is the discrete-time form of the continuous low-pass filter of
+            <a href="https://doi.org/10.1016/j.ifacol.2017.08.383">Karlsson et&nbsp;al. (2017)</a>.
+            The implementation used the plus sign, so the experimental results are unaffected.
+          </div>
+
+
+        </div>
       </div>
+    </div>
+  </div>
+</section>
 
+<section class="section" id="stability">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Stability Analysis</h2>
+        <div class="content analysis">
+          <p>
+            This section analyses the closed loop formed by (17)–(23) and the flight controller.
+            The central observation is that \( \tau \) only sets how fast the phase advances in real time.
+            Written in phase time, the DMP no longer depends on \( \tau \), so its stability carries over to every temporal scaling that the adaptation law can produce.
+            The analysis proceeds in three steps:
+          </p>
+          <ol class="roadmap">
+            <li>properties of the adaptation law, the phase-time transformation and the error filter (<a href="#lem1">Lemmas&nbsp;1–3</a>);</li>
+            <li>the effect of \( \tau \) on the planned path (<a href="#prop1">Proposition&nbsp;1</a>);</li>
+            <li>convergence of the planner and boundedness of the closed loop (<a href="#thm1">Theorems&nbsp;1–3</a>).</li>
+          </ol>
+
+          <!-- ============ Preliminaries ============ -->
+          <h3 class="title is-4">Preliminaries</h3>
+          <p>
+            The matrix \( \operatorname{diag}(g-y_0) \) in (18) is diagonal, so the DMP splits into one independent system per axis.
+            All statements below hold for each axis.
+          </p>
+
+          <h4 class="prelim-h">Signals</h4>
+          <table class="table is-narrow notation">
+            <tbody>
+              <tr><td>\( y \)</td><td>planned position, generated by the DMP</td></tr>
+              <tr><td>\( y_s \)</td><td>measured position of the drone</td></tr>
+              <tr><td>\( r = y_s - y \)</td><td>tracking error</td></tr>
+              <tr><td>\( w \)</td><td>external disturbance acting on the drone</td></tr>
+            </tbody>
+          </table>
+
+          <h4 class="prelim-h">Forcing term</h4>
+          <p>
+            The forcing term is written as \( f(s) = s\,\phi(s) \), where \( \phi(s) \) is the normalised weighted sum of the basis functions \( \psi_i(s) \).
+            The factor \( s \) makes the forcing term vanish as the phase decays.
+          </p>
+
+          <h4 class="prelim-h">Target duration</h4>
+          <p>
+            In the experiments the goal distance in (22) is limited to \( d = \operatorname{clip}(\lVert g-y_0\rVert, d_{\min}, d_{\max}) \).
+            With \( d_d = \lVert g_d - y_{0,d}\rVert \), the distance of the demonstration, (22) splits into a distance part and an error part:
+          </p>
+          \[
+          \tau_g = \tau_{\text{dist}} + k_c e_t^2, \qquad \tau_{\text{dist}} = \frac{d}{d_d}\,\tau_d , \qquad \tau_{\text{dist}} \ge \tau_{\text{lo}} := \frac{d_{\min}}{d_d}\,\tau_d \gt 0 .
+          \]
+
+          <h4 class="prelim-h">Implementation</h4>
+          <p>
+            The DMP runs with sample time \( \Delta t = 0.01 \) s, and the phase is held at \( s \ge \bar s = 0.01 \).
+          </p>
+
+          <h4 class="prelim-h">Assumptions</h4>
+          <dl class="assumptions">
+            <dt>(A1) Gains.</dt>
+            <dd>\( \alpha_y, \alpha_x, \kappa_\tau, k_c \gt 0 \), \( \beta_y = \alpha_y/4 \), \( 0 \lt \alpha_e \lt 1 \), and the learned weights are bounded, \( |\phi(s)| \le \bar w \).</dd>
+            <dt>(A2) Target.</dt>
+            <dd>\( \lVert g - y_0 \rVert \) is bounded. For a moving target, its speed and acceleration are bounded: \( \lVert \dot g \rVert \le V_g \), \( \lVert \ddot g \rVert \le A_g \).</dd>
+            <dt>(A3) Flight controller.</dt>
+            <dd>The tracking error stays bounded when the reference speed and the disturbance are bounded, and vanishes when both do.
+              Formally, it is input-to-state stable (ISS):
+              \[
+              \lVert r(t) \rVert \le \beta(\lVert r(0)\rVert, t) + \gamma_v\Big(\sup_{[0,t]} \lVert \dot y \rVert\Big) + \gamma_w\Big(\sup_{[0,t]} \lVert w \rVert\Big),
+              \]
+              with \( \beta \in \mathcal{KL} \) and \( \gamma_v, \gamma_w \in \mathcal{K} \).
+              (A class-\( \mathcal{K} \) function is continuous, increasing and zero at zero; a class-\( \mathcal{KL} \) function \( \beta(r,t) \) is class-\( \mathcal{K} \) in \( r \) and decreases to zero in \( t \).)
+              It is satisfied, for example, by any exponentially stable linear tracking loop with unit steady-state gain, and is a common model of multirotor position controllers, independent of the flight platform or firmware.</dd>
+            <dt>(A4) Initialisation.</dt>
+            <dd>\( \tau(0) = \tau_g(0) \): the landing starts with \( e_0 = 0 \) and \( \tau \) set to the distance-scaled duration, as in the experiments.</dd>
+          </dl>
+
+          <h4 class="prelim-h">Experimental values</h4>
+          <p>
+            \( \alpha_y = 25 \), \( \beta_y = 6.25 \), \( \alpha_x = \ln 100 \), \( \kappa_\tau = 10 \), \( k_c = 150 \), \( \alpha_e = 0.98 \),
+            \( \tau_d = 4.83 \) s, \( d_{\min} = d_d = \sqrt{3} \) m and \( d_{\max} = 8 \) m.
+            These satisfy (A1) and give \( \tau_{\text{lo}} = 4.83 \) s.
+          </p>
+
+          <!-- ============ Lemmas ============ -->
+          <h3 class="title is-4">Properties of the adaptation</h3>
+
+          <div class="result" id="lem1">
+            <p><span class="rlabel">Lemma 1</span> <span class="name">(temporal scaling).</span>
+              Under (A4), \( \tau(t) = \tau_g(t) = \tau_{\text{dist}}(t) + k_c e_t^2 \) for all \( t \ge 0 \). Consequently \( \tau(t) \ge \tau_{\text{lo}} \gt 0 \),
+              \( \tau \) is continuous, and if \( e_t \le \bar e \), then \( \tau(t) \le \tau_{\text{hi}} := \tau_d d_{\max}/d_d + k_c \bar e^{\,2} \).</p>
+          </div>
+          <p>Because of the feedforward term \( \dot\tau_g \) in (21), \( \tau \) reproduces \( \tau_g \) without lag. It never drops below its nominal value and grows only through the error term.</p>
+          <details class="proof">
+            <summary>Proof</summary>
+            <div class="proof-body">
+              <p><span class="step">Idea.</span> Show that the difference between \( \tau \) and \( \tau_g \) is identically zero.</p>
+              <p><span class="step">Step 1.</span> Define \( \delta = \tau - \tau_g \).</p>
+              <p><span class="step">Step 2.</span> Differentiate and substitute (21):
+              \[ \dot\delta = \dot\tau - \dot\tau_g = -\kappa_\tau(\tau - \tau_g) + \dot\tau_g - \dot\tau_g = -\kappa_\tau\,\delta . \]</p>
+              <p><span class="step">Step 3.</span> This linear equation has the solution \( \delta(t) = \delta(0)\,e^{-\kappa_\tau t} \). By (A4), \( \delta(0) = 0 \), so \( \delta \equiv 0 \), that is,
+              \( \tau = \tau_g = \tau_{\text{dist}} + k_c e_t^2 \) for all \( t \).</p>
+              <p><span class="step">Step 4.</span> Since \( \tau_{\text{dist}} \in [\tau_{\text{lo}},\, \tau_d d_{\max}/d_d] \) and \( k_c e_t^2 \ge 0 \), we get \( \tau \ge \tau_{\text{lo}} \gt 0 \), and \( \tau \le \tau_{\text{hi}} \) whenever \( e_t \le \bar e \).
+              \( \tau \) is continuous because \( \tau_g \) is a composition of continuous functions. \(\blacksquare\)</p>
+              <p><span class="step">Discrete time.</span> With \( \dot\tau_g \) taken as a forward difference, the update of (21) gives \( \delta_{k+1} = (1-\kappa_\tau\Delta t)\,\delta_k = 0.9\,\delta_k \), so an initial mismatch decays geometrically.</p>
+            </div>
+          </details>
+
+          <div class="result" id="lem2">
+            <p><span class="rlabel">Lemma 2</span> <span class="name">(phase time).</span>
+              Define \( \sigma(t) = \int_0^t \tau(t')^{-1}\,dt' \) and \( (\cdot)' = d/d\sigma = \tau\, d/dt \). Then (17)–(20) are equivalent to
+              \[
+              y' = z, \qquad z' = (1-s)\,\alpha_y\big(\beta_y(g-y) + g' - z\big) + \Omega, \qquad s' = -\alpha_x s,
+              \]
+              which does not contain \( \tau \). Moreover, \( \sigma(t) \le t/\tau_{\text{lo}} \), and \( \sigma(t) \ge t/\tau_{\text{hi}} \) whenever \( \tau \le \tau_{\text{hi}} \); the phase \( s = e^{-\alpha_x\sigma} \) reaches \( \bar s = 0.01 \) at \( \sigma = 1 \) because \( \alpha_x = \ln 100 \);
+              and the duration of the landing is \( T = \int_0^1 \tau\, d\sigma \).</p>
+          </div>
+          <p>In other words, \( \tau \) only decides how fast phase time runs relative to real time; the DMP written in phase time is the same system for every \( \tau(t) \).</p>
+          <details class="proof">
+            <summary>Proof</summary>
+            <div class="proof-body">
+              <p><span class="step">Idea.</span> Change the time variable from \( t \) to \( \sigma \) and check that every \( \tau \) cancels.</p>
+              <p><span class="step">Step 1.</span> By Lemma&nbsp;1, \( \tau \ge \tau_{\text{lo}} \gt 0 \), so \( d\sigma/dt = 1/\tau \gt 0 \): \( \sigma \) is strictly increasing and is a valid time variable.</p>
+              <p><span class="step">Step 2.</span> For any signal \( q \), the chain rule gives \( q' = \dfrac{dq}{dt}\dfrac{dt}{d\sigma} = \tau\dot q \). Hence
+              \[ \tau\dot y = y', \quad \tau\dot z = z', \quad \tau\dot s = s', \qquad \tau(\dot g - \dot y) = g' - z . \]</p>
+              <p><span class="step">Step 3.</span> Substituting these identities into (17)–(20) gives the stated system, in which \( \tau \) no longer appears.</p>
+              <p><span class="step">Step 4.</span> From \( \tau_{\text{lo}} \le \tau \le \tau_{\text{hi}} \) we get \( t/\tau_{\text{hi}} \le \sigma(t) \le t/\tau_{\text{lo}} \).
+              Solving \( s' = -\alpha_x s \) gives \( s = e^{-\alpha_x\sigma} \), which equals \( 0.01 \) at \( \sigma = \ln 100/\alpha_x = 1 \).
+              Finally, \( dt = \tau\, d\sigma \) gives \( T = \int_0^1 \tau\, d\sigma \). \(\blacksquare\)</p>
+            </div>
+          </details>
+
+          <div class="result" id="lem3">
+            <p><span class="rlabel">Lemma 3</span> <span class="name">(error filter).</span>
+              Let \( r_k = \lVert y_s - y \rVert \) at step \( k \). Then (23) gives
+              \[
+              e_k = \alpha_e^{k} e_0 + (1-\alpha_e)\sum_{j=1}^{k} \alpha_e^{\,k-j}\, r_j ,
+              \]
+              hence (i) \( 0 \le e_k \le \max\big(e_0, \max_{j \le k} r_j\big) \); (ii) \( e_k \) is non-decreasing in each \( r_j \);
+              (iii) if \( r_j \le \varepsilon \) for all \( j \gt k_0 \), then \( e_k \le \varepsilon + \alpha_e^{\,k-k_0} e_{k_0} \).</p>
+          </div>
+          <p>The error signal is a weighted average of recent tracking errors with a time constant of \( \Delta t/(1-\alpha_e) = 0.5 \) s: it rises when the drone falls behind, never exceeds the largest error observed, and decays once the drone has caught up.</p>
+          <details class="proof">
+            <summary>Proof</summary>
+            <div class="proof-body">
+              <p><span class="step">Idea.</span> Unroll the recursion (23) and recognise a weighted average.</p>
+              <p><span class="step">Step 1.</span> Substituting (23) into itself,
+              \[ e_k = \alpha_e e_{k-1} + (1-\alpha_e) r_k = \alpha_e^2 e_{k-2} + (1-\alpha_e)(r_k + \alpha_e r_{k-1}) = \cdots , \]
+              which gives the closed form (formally, by induction on \( k \)).</p>
+              <p><span class="step">Step 2.</span> All weights are non-negative and they sum to one:
+              \[ \alpha_e^k + (1-\alpha_e)\sum_{j=1}^k \alpha_e^{k-j} = \alpha_e^k + (1 - \alpha_e^k) = 1 . \]
+              So \( e_k \) is a convex combination of \( e_0, r_1, \dots, r_k \), which gives (i) and (ii).</p>
+              <p><span class="step">Step 3.</span> If \( r_k \le \varepsilon \), subtracting \( \varepsilon \) from (23) gives
+              \[ e_k - \varepsilon = \alpha_e(e_{k-1} - \varepsilon) + (1-\alpha_e)(r_k - \varepsilon) \le \alpha_e(e_{k-1} - \varepsilon) . \]
+              Iterating from \( k_0 \) gives \( e_k - \varepsilon \le \alpha_e^{k-k_0}(e_{k_0} - \varepsilon) \le \alpha_e^{k-k_0} e_{k_0} \), which is (iii). \(\blacksquare\)</p>
+            </div>
+          </details>
+
+          <!-- ============ Proposition ============ -->
+          <h3 class="title is-4">Effect of temporal scaling on the plan</h3>
+
+          <div class="result" id="prop1">
+            <p><span class="rlabel">Proposition 1</span> <span class="name">(path invariance).</span>
+              Let the target be static. Then:
+            </p>
+            <ol type="a" class="result-list">
+              <li>the planned path as a function of phase, \( Y(\sigma) \), is the same for every \( \tau(\cdot) \), and \( y(t) = Y(\sigma(t)) \);</li>
+              <li>the planned velocity is \( \dot y = Y'(\sigma)/\tau \), and \( \tau_g \) is non-decreasing in \( e_t \), so a larger tracking error yields a slower plan along the same path;</li>
+              <li>the landing duration is \( T = \tau_{\text{dist}} + k_c \int_0^1 e^2 \, d\sigma \);</li>
+              <li>the planned velocity is continuous, and the planned acceleration \( \ddot y = (Y'' - \dot\tau\, Y')/\tau^2 \) is bounded whenever \( \dot\tau \) is.</li>
+            </ol>
+          </div>
+          <p>The adaptation therefore re-times the demonstrated landing without changing its shape, and the extra time caused by a disturbance equals \( k_c \) times the phase average of \( e_t^2 \).</p>
+          <details class="proof">
+            <summary>Proof</summary>
+            <div class="proof-body">
+              <p><span class="step">Idea.</span> For a static target, the phase-time system of Lemma&nbsp;2 contains no \( \tau \); everything follows from this.</p>
+              <p><span class="step">Step 1 (a).</span> With \( \dot g = 0 \) we have \( g' = 0 \), so the system of Lemma&nbsp;2 contains no \( \tau \) and starts from the same initial condition \( (y_0, 0, 1) \) in every run.
+              By uniqueness of solutions it has the same solution \( Y(\sigma) \) for every \( \tau(\cdot) \), and in real time \( y(t) = Y(\sigma(t)) \).</p>
+              <p><span class="step">Step 2 (b).</span> By the chain rule, \( \dot y = Y'(\sigma)\,\dot\sigma = Y'(\sigma)/\tau \). Since \( \partial\tau_g/\partial e = 2k_c e \ge 0 \), a larger \( e \) gives a larger \( \tau \) and hence a lower speed, while the path \( Y \) is unchanged.</p>
+              <p><span class="step">Step 3 (c).</span> By Lemma&nbsp;1, \( \tau = \tau_{\text{dist}} + k_c e^2 \), where \( \tau_{\text{dist}} \) is constant for a static target. By Lemma&nbsp;2,
+              \[ T = \int_0^1 \tau\, d\sigma = \tau_{\text{dist}} + k_c\int_0^1 e^2\, d\sigma . \]</p>
+              <p><span class="step">Step 4 (d).</span> Differentiating (b) once more,
+              \[ \ddot y = \frac{Y''\dot\sigma}{\tau} - \frac{Y'\dot\tau}{\tau^2} = \frac{Y'' - \dot\tau\, Y'}{\tau^2} . \]
+              \( Y' \) and \( Y'' \) are bounded (Theorem&nbsp;1), \( \tau \ge \tau_{\text{lo}} \) and \( \tau \) is continuous (Lemma&nbsp;1), so the velocity is continuous and the acceleration is bounded whenever \( \dot\tau \) is. \(\blacksquare\)</p>
+            </div>
+          </details>
+
+          <!-- ============ Theorems ============ -->
+          <h3 class="title is-4">Main results</h3>
+
+          <div class="result" id="thm1">
+            <p><span class="rlabel">Theorem 1</span> <span class="name">(static target).</span>
+              Let the target be static and \( x = (y - g,\, z) \). For every \( \tau(\cdot) \) satisfying Lemma&nbsp;1 and every \( \lambda \lt (1-\bar s)\alpha_y/2 = 12.375 \),
+              there is a constant \( C \), independent of \( \tau \), such that
+              \[
+              \lVert x(\sigma) - \bar x \rVert \le C\, e^{-\lambda \sigma}\big(\lVert x(0)\rVert + \lVert g - y_0 \rVert \bar w\big),
+              \]
+              where \( \bar x = (\rho, 0) \) and
+              \[
+              \rho = \frac{\operatorname{diag}(g-y_0)\,\bar s\,\phi(\bar s)}{(1-\bar s)\alpha_y\beta_y}, \qquad |\rho| \le 6.5\times10^{-5}\,\lVert g-y_0\rVert \bar w .
+              \]
+              If \( \tau \le \tau_{\text{hi}} \), the convergence rate in real time is \( \lambda/\tau_{\text{hi}} \). The planned state at \( s = \bar s \) is the same as in an undisturbed landing.</p>
+          </div>
+          <p>The planner converges exponentially to the target, up to a negligible offset caused by the phase floor, for every temporal scaling the adaptation can produce.</p>
+          <details class="proof">
+            <summary>Proof</summary>
+            <div class="proof-body">
+              <p><span class="step">Idea.</span> Write the DMP in phase time as a linear system and treat two intervals separately: \( \sigma \in [0,1] \), where \( s \) decreases, and \( \sigma \ge 1 \), where \( s \) is held at \( \bar s \). Neither step involves \( \tau \).</p>
+              <p><span class="step">Step 1.</span> By Lemma&nbsp;2 with \( g' = 0 \), per axis,
+              \[ x' = A(s)\,x + b\,\Omega(s), \qquad b = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \]
+              \[ A(s) = \begin{bmatrix} 0 &amp; 1 \\ -(1-s)\alpha_y\beta_y &amp; -(1-s)\alpha_y \end{bmatrix}, \]
+              with \( |\Omega| \le \lVert g-y_0\rVert \bar w \), because \( f(s) = s\,\phi(s) \), \( s \le 1 \) and \( |\phi| \le \bar w \).</p>
+              <p><span class="step">Step 2.</span> On \( \sigma \in [0,1] \), \( \lVert A(s)\rVert \le a \) for all \( s \in [0,1] \). Grönwall's inequality gives
+              \[ \lVert x(1) \rVert \le e^{a}\big(\lVert x(0)\rVert + \lVert g-y_0\rVert\bar w\big) . \]</p>
+              <p><span class="step">Step 3.</span> For \( \sigma \ge 1 \), \( s = \bar s \) and the system is linear time-invariant, \( x' = A_{\bar s}x + b\,\bar\Omega \), with \( A_{\bar s} = A(\bar s) \) and \( \bar\Omega = \Omega(\bar s) \). Its characteristic polynomial is
+              \( \mu^2 + (1-\bar s)\alpha_y\mu + (1-\bar s)\alpha_y\beta_y \), and with \( \beta_y = \alpha_y/4 \) the roots are
+              \[ \mu = -\tfrac{(1-\bar s)\alpha_y}{2} \pm \tfrac{i\,\alpha_y}{2}\sqrt{\bar s(1-\bar s)} = -12.375 \pm 1.244\,i . \]
+              So \( A_{\bar s} \) is Hurwitz and \( \lVert e^{A_{\bar s}\sigma}\rVert \le M e^{-\lambda\sigma} \) for every \( \lambda \lt 12.375 \).</p>
+              <p><span class="step">Step 4.</span> Setting \( x' = 0 \) gives the equilibrium \( \bar x = -A_{\bar s}^{-1} b\,\bar\Omega = (\rho, 0) \), and
+              \[ x(\sigma) - \bar x = e^{A_{\bar s}(\sigma-1)}\big(x(1) - \bar x\big) . \]</p>
+              <p><span class="step">Step 5.</span> Combining Steps 2 and 4 gives the stated bound, with \( C \) depending only on \( a \), \( M \) and \( \lambda \). None of these involves \( \tau \).</p>
+              <p><span class="step">Step 6.</span> By Lemma&nbsp;2, \( \sigma(t) \ge t/\tau_{\text{hi}} \), so \( e^{-\lambda\sigma} \le e^{-\lambda t/\tau_{\text{hi}}} \). The final claim is Proposition&nbsp;1(a) at \( \sigma = 1 \).
+              For the experimental values, \( \bar s/((1-\bar s)\alpha_y\beta_y) = 0.01/154.7 \approx 6.5\times10^{-5} \). \(\blacksquare\)</p>
+            </div>
+          </details>
+
+          <div class="result" id="thm2">
+            <p><span class="rlabel">Theorem 2</span> <span class="name">(moving target).</span>
+              Assume (A2), \( \tau \in [\tau_{\text{lo}}, \tau_{\text{hi}}] \) and \( |\dot\tau| \le \bar T \). Let \( v = z - g' \), so that the velocity error is \( \dot y - \dot g = v/\tau \). Then
+              \[
+              \lVert (y-g,\, v)(\sigma) \rVert \le C e^{-\lambda\sigma}\lVert (y-g,\, v)(0)\rVert + \frac{C}{\lambda}\,\sup\big(\lVert\Omega\rVert + \lVert g'' \rVert\big),
+              \]
+              \[
+              \lVert g''\rVert \le \tau_{\text{hi}}\bar T V_g + \tau_{\text{hi}}^2 A_g .
+              \]
+            </p>
+          </div>
+          <p>The planning error is input-to-state stable with respect to the motion of the target: it scales with the target's speed and acceleration and reduces to Theorem&nbsp;1 for a static target.</p>
+          <details class="proof">
+            <summary>Proof</summary>
+            <div class="proof-body">
+              <p><span class="step">Idea.</span> The error dynamics are the linear system of Theorem&nbsp;1, now driven by the motion of the target.</p>
+              <p><span class="step">Step 1.</span> In phase time, \( g' = \tau\dot g \) and
+              \[ g'' = \tau\,\frac{d}{dt}(\tau\dot g) = \tau(\dot\tau\dot g + \tau\ddot g), \]
+              so \( \lVert g''\rVert \le \tau_{\text{hi}}\bar T V_g + \tau_{\text{hi}}^2 A_g \) by (A2).</p>
+              <p><span class="step">Step 2.</span> With \( v = z - g' \), Lemma&nbsp;2 gives
+              \[ (y-g)' = v, \qquad v' = -(1-s)\alpha_y\big(\beta_y(y-g) + v\big) + \Omega - g'' . \]
+              This is the matrix \( A(s) \) of Theorem&nbsp;1 with input \( \Omega - g'' \). Also \( \dot y - \dot g = (z - \tau\dot g)/\tau = v/\tau \).</p>
+              <p><span class="step">Step 3.</span> Steps 2–3 of Theorem&nbsp;1 show that the transition matrix satisfies \( \lVert\Phi(\sigma,\sigma_0)\rVert \le C e^{-\lambda(\sigma-\sigma_0)} \) for all \( \sigma \ge \sigma_0 \ge 0 \).</p>
+              <p><span class="step">Step 4.</span> By variation of constants,
+              \[ (y-g,\,v)(\sigma) = \Phi(\sigma,0)\,(y-g,\,v)(0) + \int_0^\sigma \Phi(\sigma,\varsigma)\, b\,\big(\Omega - g''\big)(\varsigma)\, d\varsigma , \]
+              and \( \int_0^\sigma C e^{-\lambda(\sigma-\varsigma)} d\varsigma \le C/\lambda \) gives the bound. \(\blacksquare\)</p>
+            </div>
+          </details>
+
+          <div class="result" id="thm3">
+            <p><span class="rlabel">Theorem 3</span> <span class="name">(closed loop).</span>
+              Under (A1)–(A4) with a static target and a bounded disturbance:
+            </p>
+            <ol type="i" class="result-list">
+              <li>all signals \( y, z, s, \tau, e, r \) are bounded for all \( t \ge 0 \);</li>
+              <li>the planner converges exponentially to \( g + \rho \) in real time;</li>
+              <li>if \( w(t) \to 0 \), then \( r \to 0 \), \( e \to 0 \) and \( \tau \to \tau_{\text{dist}} \).</li>
+            </ol>
+          </div>
+          <p>A disturbance therefore slows the landing temporarily, and the nominal timing is restored once the drone has recovered.</p>
+          <details class="proof">
+            <summary>Proof</summary>
+            <div class="proof-body">
+              <p><span class="step">Idea.</span> Prove boundedness as a one-way chain in which each step uses only the previous ones. This is possible because the bound on the planner does not depend on \( \tau \).</p>
+              <p><span class="step">Step 1.</span> By Theorem&nbsp;1, \( \lVert z \rVert \le \bar Z \) for every admissible \( \tau \). This bound does not depend on \( e \).</p>
+              <p><span class="step">Step 2.</span> Hence the reference velocity is bounded: \( \lVert \dot y \rVert = \lVert z \rVert/\tau \le \bar Z/\tau_{\text{lo}} \).</p>
+              <p><span class="step">Step 3.</span> By (A3),
+              \[ \lVert r \rVert \le \beta(\lVert r(0)\rVert, 0) + \gamma_v(\bar Z/\tau_{\text{lo}}) + \gamma_w(\sup\lVert w\rVert) =: \bar r . \]</p>
+              <p><span class="step">Step 4.</span> By Lemma&nbsp;3(i), \( e_t \le \max(e_0, \bar r) =: \bar e \).</p>
+              <p><span class="step">Step 5.</span> By Lemma&nbsp;1, \( \tau \le \tau_{\text{hi}} \). Steps 1–5 prove (i).</p>
+              <p><span class="step">Step 6.</span> By Lemma&nbsp;2, \( \sigma(t) \ge t/\tau_{\text{hi}} \), and Theorem&nbsp;1 then gives (ii).</p>
+              <p><span class="step">Step 7.</span> By (ii), \( z \to 0 \), so \( \dot y \to 0 \). By the asymptotic-gain property of ISS systems, when \( w \to 0 \),
+              \[ \limsup_{t\to\infty} \lVert r \rVert \le \gamma_v\big(\limsup\lVert\dot y\rVert\big) + \gamma_w\big(\limsup\lVert w\rVert\big) = 0 . \]
+              Lemma&nbsp;3(iii) gives \( e \to 0 \), and Lemma&nbsp;1 gives \( \tau \to \tau_{\text{dist}} \), which proves (iii). \(\blacksquare\)</p>
+              <p><span class="step">Note.</span> Because the bound in Step 1 is independent of \( \tau \), the argument is a cascade and needs no small-gain condition.</p>
+            </div>
+          </details>
+
+          <!-- ============ Remarks ============ -->
+          <h3 class="title is-4">Remarks</h3>
+          <ul class="remarks">
+            <li><strong>Scope.</strong> The results establish exponential convergence of the planner for a static target, input-to-state stability for a moving target,
+              and boundedness with recovery for the closed loop. Global asymptotic stability of the full system is not claimed, since disturbances and target motion preclude zero error in general.</li>
+            <li><strong>Moving target in closed loop.</strong> For a moving target, \( \tau \) enters the planner through \( g'' \), so planner and controller form a feedback loop;
+              a formal bound then requires a small-gain condition, which is left for future work. All signals remained bounded in the experiments (platform speed \( \le 0.2 \) m/s).</li>
+            <li><strong>Discrete-time implementation.</strong> The DMP is integrated at 100 Hz with semi-implicit Euler, giving a phase step \( \Delta t/\tau \le \Delta t/\tau_{\text{lo}} \).
+              With \( P \) the Lyapunov matrix of \( A_{\bar s} \), \( V = x^\top P x \) was verified numerically to decrease at every step for all \( \tau \in [1, 200] \).
+              The phase floor keeps the normalised basis functions well defined; its only effect on the analysis is the offset \( \rho \).</li>
+            <li><strong>Numerical check.</strong> With \( \tau(t) \) varying between 4.83 and 25, the planned path matched the constant-\( \tau \) path to within \( 10^{-4} \) of its length when compared at equal phase,
+              and the final position matched \( g + \rho \) to machine precision, in agreement with Proposition&nbsp;1 and Theorem&nbsp;1.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 
-<!-- <section class="section" id="BibTeX">
+<section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
+    <button class="button is-small copy-btn" type="button" onclick="copyBib(this)">Copy</button>
     <h2 class="title">BibTeX</h2>
-    <pre><code>@article{park2021nerfies,
-  author    = {Park, Keunhong and Sinha, Utkarsh and Barron, Jonathan T. and Bouaziz, Sofien and Goldman, Dan B and Seitz, Steven M. and Martin-Brualla, Ricardo},
-  title     = {Nerfies: Deformable Neural Radiance Fields},
-  journal   = {ICCV},
-  year      = {2021},
+    <pre><code id="bibtex-code">@inproceedings{rothomphiwat2024dmpotsa,
+  author    = {Rothomphiwat, Kongkiat and Jaroonsorn, Prakarn and Kriengkomol, Pakpoom and Manoonpong, Poramate},
+  title     = {Robust Precision Landing of a Quadrotor with Online Temporal Scaling Adaptation of Dynamic Movement Primitives},
+  booktitle = {2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {3130--3137},
+  year      = {2024},
+  doi       = {10.1109/IROS58592.2024.10801311}
 }</code></pre>
   </div>
-</section> -->
+</section>
+<script>
+  function copyBib(btn) {
+    var text = document.getElementById('bibtex-code').innerText;
+    navigator.clipboard.writeText(text).then(function () {
+      btn.textContent = 'Copied!';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+    });
+  }
+</script>
 
 
 <footer class="footer">
@@ -403,16 +751,206 @@ movement primitives, Precision Landing">
       <div class="column is-8">
         <div class="content">
           <p>
-            This website is taken from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>
-            and is licensed under a <a rel="license"
-                                                href="https://creativecommons.org/licenses/by-sa/4.0/">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>. However, the contents of this page are all rights reserved.
+            &copy; 2024 Kongkiat Rothomphiwat, Prakarn Jaroonsorn, Pakpoom Kriengkomol, Poramate Manoonpong.
+            Paper content &copy; IEEE.
+          </p>
+          <p>
+            Page template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>,
+            used under the <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> license.
           </p>
         </div>
       </div>
     </div>
   </div>
 </footer>
+
+
+<script>
+(function () {
+  var scene = document.getElementById('simScene');
+  if (!scene) return;
+  var tauCv = document.getElementById('simTau'), errCv = document.getElementById('simErr'), phCv = document.getElementById('simPhase');
+  var btnPlay = document.getElementById('simPlay'), btnPush = document.getElementById('simPush');
+  var btnReset = document.getElementById('simReset'), chkAdapt = document.getElementById('simAdapt');
+  var tauVal = document.getElementById('simTauVal'), errVal = document.getElementById('simErrVal'), phVal = document.getElementById('simPhaseVal');
+
+  // ---- parameters (paper, Table I) ----
+  var ay = 25, by = ay / 4, ax = Math.log(100), kappa = 10, kc = 150, ae = 0.98;
+  var dt = 0.01, sFloor = 0.01;
+  var y0 = [0, 2], g = [2, 0];                       // start and landing target (x, height)
+  var tauD = 2.5;                                     // demonstration duration
+  var dDemo = Math.SQRT2, dist = Math.hypot(g[0] - y0[0], g[1] - y0[1]);
+  var tauDist = (dist / dDemo) * tauD;                // distance-scaled duration (5 s)
+  var P = { kp: 16, kd: 8, aMax: 3, pushX: -7, pushZ: 0, pushDur: 0.4 };   // drone controller and push
+
+  // ---- demonstration (unit amplitude, as in the paper) and learned forcing term ----
+  function mj(u) { u = Math.min(Math.max(u, 0), 1); return [10*u*u*u - 15*u*u*u*u + 6*u*u*u*u*u,
+    30*u*u - 60*u*u*u + 30*u*u*u*u, 60*u - 180*u*u + 120*u*u*u]; }
+  function demo(axis, t) {                            // returns [pos, vel, acc] in unit coordinates
+    if (axis === 0) { var T = tauD / 2, q = mj(t / T); return [q[0], q[1] / T, q[2] / (T * T)]; }
+    var Ts = tauD / 10, T2 = tauD - Ts;
+    if (t < Ts) return [0, 0, 0];
+    var q2 = mj((t - Ts) / T2); return [q2[0], q2[1] / T2, q2[2] / (T2 * T2)];
+  }
+  var N = 40, c = [], h = [], W = [[], []];
+  for (var i = 0; i < N; i++) c.push(Math.exp(-ax * i / (N - 1)));
+  for (i = 0; i < N; i++) { var dc = i < N - 1 ? c[i] - c[i + 1] : c[i - 1] - c[i]; h.push(1 / (dc * dc)); }
+  (function learn() {
+    for (var a = 0; a < 2; a++) {
+      var num = new Array(N).fill(0), den = new Array(N).fill(0);
+      for (var t = 0; t <= tauD + 1e-9; t += dt) {
+        var s = Math.max(Math.exp(-ax * t / tauD), sFloor), d = demo(a, t);
+        var z = tauD * d[1], zd = tauD * tauD * d[2];
+        var f = zd - (1 - s) * ay * (by * (1 - d[0]) - z);      // forcing term needed, unit amplitude
+        for (var k = 0; k < N; k++) { var p = Math.exp(-h[k] * (s - c[k]) * (s - c[k]));
+          num[k] += p * s * f; den[k] += p * s * s; }
+      }
+      for (k = 0; k < N; k++) W[a][k] = den[k] > 1e-12 ? num[k] / den[k] : 0;
+    }
+  })();
+  function phi(a, s) { var n = 0, d = 0; for (var k = 0; k < N; k++) { var p = Math.exp(-h[k] * (s - c[k]) * (s - c[k])); n += p * W[a][k]; d += p; }
+    return d > 1e-12 ? n / d : 0; }
+
+  // learned path in phase (reference curve, independent of tau)
+  var refPath = (function () {
+    var y = y0.slice(), z = [0, 0], s = 1, pts = [y.slice()];
+    for (var k = 0; k < 4000 && s > sFloor + 1e-9; k++) {
+      for (var a = 0; a < 2; a++) {
+        var zd = ((1 - s) * ay * (by * (g[a] - y[a]) - z[a]) + (g[a] - y0[a]) * s * phi(a, s)) / tauD;
+        z[a] += zd * dt; y[a] += z[a] / tauD * dt;
+      }
+      s = Math.max(s - ax * s / tauD * dt, sFloor); pts.push(y.slice());
+    }
+    return pts;
+  })();
+
+  // ---- state ----
+  var S;
+  function reset() {
+    S = { t: 0, y: y0.slice(), z: [0, 0], s: 1, tau: tauDist, tauG: tauDist, tauGprev: tauDist, e: 0,
+          p: y0.slice(), v: [0, 0], push: 0, done: false, running: false,
+          trail: [y0.slice()], hist: [[0, tauDist, 0, 1]], pushT: [] };
+    btnPlay.textContent = 'Play'; btnPush.disabled = true;
+    draw();
+  }
+  function step() {
+    if (S.done) return;
+    var adapt = chkAdapt.checked;
+    // DMP (17)-(20), static target: tau*(gdot - ydot) = -z
+    var yd = [0, 0];
+    for (var a = 0; a < 2; a++) {
+      var zd = ((1 - S.s) * ay * (by * (g[a] - S.y[a]) - S.z[a]) + (g[a] - y0[a]) * S.s * phi(a, S.s)) / S.tau;
+      S.z[a] += zd * dt; yd[a] = S.z[a] / S.tau; S.y[a] += yd[a] * dt;
+    }
+    S.s = Math.max(S.s - ax * S.s / S.tau * dt, sFloor);
+    // drone: double integrator, saturated PD tracking of the plan, plus push force
+    var acc = [0, 0];
+    for (a = 0; a < 2; a++) acc[a] = P.kp * (S.y[a] - S.p[a]) + P.kd * (yd[a] - S.v[a]);
+    var n = Math.hypot(acc[0], acc[1]); if (n > P.aMax) { acc[0] *= P.aMax / n; acc[1] *= P.aMax / n; }
+    if (S.push > 0) { acc[0] += P.pushX; acc[1] += P.pushZ; S.push -= dt; }
+    for (a = 0; a < 2; a++) { S.v[a] += acc[a] * dt; S.p[a] += S.v[a] * dt; }
+    if (S.p[1] < 0) { S.p[1] = 0; S.v[1] = Math.max(S.v[1], 0); }
+    // error filter (23) and temporal scaling (21)-(22)
+    var r = Math.hypot(S.p[0] - S.y[0], S.p[1] - S.y[1]);
+    S.e = (1 - ae) * r + ae * S.e;
+    if (adapt) {
+      S.tauGprev = S.tauG; S.tauG = tauDist + kc * S.e * S.e;
+      S.tau += (-kappa * (S.tau - S.tauG)) * dt + (S.tauG - S.tauGprev);
+    } else { S.tau = tauDist; S.tauG = tauDist; }
+    S.t += dt;
+    if (Math.round(S.t / dt) % 3 === 0) { S.trail.push(S.p.slice()); S.hist.push([S.t, S.tau, S.e, S.s]); }
+    if (S.s <= sFloor + 1e-9 && r < 0.01 && Math.hypot(S.v[0], S.v[1]) < 0.02 && S.push <= 0) S.done = true;
+    if (S.t > 40) S.done = true;
+  }
+
+  // ---- drawing ----
+  function fit(cv) { var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    var w = Math.max(1, Math.round(r.width * d)), hh = Math.max(1, Math.round(r.height * d));
+    if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
+    var ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0); return [ctx, r.width, r.height]; }
+  function drawScene() {
+    var f = fit(scene), ctx = f[0], w = f[1], hh = f[2];
+    ctx.clearRect(0, 0, w, hh);
+    var xmin = -0.9, xmax = 2.5, zmin = -0.15, zmax = 2.45;
+    var sc = Math.min((w - 20) / (xmax - xmin), (hh - 20) / (zmax - zmin));
+    var ox = (w - sc * (xmax - xmin)) / 2, oz = (hh - sc * (zmax - zmin)) / 2;
+    function X(x) { return ox + (x - xmin) * sc; } function Z(z) { return hh - oz - (z - zmin) * sc; }
+    // ground and pad
+    ctx.strokeStyle = '#cfcfcf'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, Z(0)); ctx.lineTo(w, Z(0)); ctx.stroke();
+    ctx.fillStyle = '#2e8b57'; ctx.fillRect(X(g[0]) - 0.22 * sc, Z(0) - 3, 0.44 * sc, 6);
+    ctx.fillStyle = '#555'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('target', X(g[0]), Z(0) + 16);
+    // learned path
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = '#9aa5b1'; ctx.lineWidth = 1.5; ctx.beginPath();
+    refPath.forEach(function (p, k) { if (k) ctx.lineTo(X(p[0]), Z(p[1])); else ctx.moveTo(X(p[0]), Z(p[1])); }); ctx.stroke(); ctx.setLineDash([]);
+    // drone trail
+    ctx.strokeStyle = 'rgba(54,54,54,.45)'; ctx.lineWidth = 1.5; ctx.beginPath();
+    S.trail.forEach(function (p, k) { if (k) ctx.lineTo(X(p[0]), Z(p[1])); else ctx.moveTo(X(p[0]), Z(p[1])); }); ctx.stroke();
+    // plan point
+    ctx.fillStyle = '#1a62c7'; ctx.beginPath(); ctx.arc(X(S.y[0]), Z(S.y[1]), 6, 0, 2 * Math.PI); ctx.fill();
+    // link plan-drone
+    ctx.strokeStyle = 'rgba(217,130,43,.8)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(S.y[0]), Z(S.y[1])); ctx.lineTo(X(S.p[0]), Z(S.p[1])); ctx.stroke();
+    // drone (simple quadrotor icon)
+    var px = X(S.p[0]), pz = Z(S.p[1]);
+    ctx.strokeStyle = '#363636'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px - 14, pz); ctx.lineTo(px + 14, pz); ctx.stroke();
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px - 19, pz - 4); ctx.lineTo(px - 9, pz - 4); ctx.moveTo(px + 9, pz - 4); ctx.lineTo(px + 19, pz - 4); ctx.stroke();
+    ctx.fillStyle = '#363636'; ctx.fillRect(px - 4, pz - 3, 8, 6);
+    // time label
+    ctx.fillStyle = '#555'; ctx.font = '13px ui-monospace, Menlo, Consolas, monospace'; ctx.textAlign = 'left';
+    ctx.fillText('t = ' + S.t.toFixed(1) + ' s' + (S.done ? '  landed' : ''), 10, 20);
+    // push arrow
+    if (S.push > 0) { ctx.strokeStyle = '#e03131'; ctx.fillStyle = '#e03131'; ctx.lineWidth = 3;
+      var ax0 = px + 46, az0 = pz + 28; ctx.beginPath(); ctx.moveTo(ax0, az0); ctx.lineTo(px + 22, pz + 12); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px + 18, pz + 9); ctx.lineTo(px + 30, pz + 10); ctx.lineTo(px + 25, pz + 20); ctx.fill(); }
+  }
+  function drawPlot(cv, idx, color, yMinFixed) {
+    var f = fit(cv), ctx = f[0], w = f[1], hh = f[2];
+    ctx.clearRect(0, 0, w, hh);
+    var H = S.hist, tMax = Math.max(8, S.t + 0.5), vMax = yMinFixed;
+    H.forEach(function (q) { if (q[idx] > vMax) vMax = q[idx]; });
+    vMax *= 1.15;
+    var L = 34, R = 8, T = 6, B = 18;
+    function X(t) { return L + (t / tMax) * (w - L - R); } function Y(v) { return T + (1 - v / vMax) * (hh - T - B); }
+    ctx.strokeStyle = '#e5e5e5'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(w - R, Y(0)); ctx.moveTo(L, T); ctx.lineTo(L, Y(0)); ctx.stroke();
+    ctx.fillStyle = '#777'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(vMax / 1.15 >= 1 ? (vMax / 1.15).toFixed(0) : (vMax / 1.15).toFixed(2), L - 4, Y(vMax / 1.15) + 4); ctx.fillText('0', L - 4, Y(0) + 4);
+    ctx.textAlign = 'center'; ctx.fillText('time [s]', (L + w - R) / 2, hh - 3);
+    if (idx === 3) { ctx.setLineDash([4, 4]); ctx.strokeStyle = '#bbb'; ctx.beginPath();
+      for (var q = 0; q <= 60; q++) { var tt = tMax * q / 60, sv = Math.max(Math.exp(-ax * tt / tauDist), sFloor); if (q) ctx.lineTo(X(tt), Y(sv)); else ctx.moveTo(X(tt), Y(sv)); }
+      ctx.stroke(); ctx.setLineDash([]); }
+    if (idx === 1) { ctx.setLineDash([4, 4]); ctx.strokeStyle = '#bbb'; ctx.beginPath(); ctx.moveTo(L, Y(tauDist)); ctx.lineTo(w - R, Y(tauDist)); ctx.stroke(); ctx.setLineDash([]); }
+    S.pushT.forEach(function (tp) { ctx.fillStyle = 'rgba(224,49,49,.12)'; ctx.fillRect(X(tp), T, Math.max(2, X(tp + P.pushDur) - X(tp)), Y(0) - T); });
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+    H.forEach(function (q, k) { if (k) ctx.lineTo(X(q[0]), Y(q[idx])); else ctx.moveTo(X(q[0]), Y(q[idx])); }); ctx.stroke();
+  }
+  function draw() {
+    drawScene(); drawPlot(errCv, 2, '#d9822b', 0.05); drawPlot(tauCv, 1, '#2e8b57', tauDist); drawPlot(phCv, 3, '#1a62c7', 1);
+    tauVal.textContent = '= ' + S.tau.toFixed(2) + ' s'; errVal.textContent = '= ' + S.e.toFixed(3) + ' m'; phVal.textContent = '= ' + S.s.toFixed(2);
+  }
+
+  // ---- loop and controls ----
+  var last = null, acc = 0;
+  function frame(ts) {
+    if (!S.running) { last = null; return; }
+    if (last === null) last = ts;
+    acc += Math.min(0.1, (ts - last) / 1000); last = ts;
+    while (acc >= dt) { step(); acc -= dt; }
+    draw();
+    if (S.done) { S.running = false; btnPlay.textContent = 'Play again'; btnPush.disabled = true; return; }
+    requestAnimationFrame(frame);
+  }
+  btnPlay.addEventListener('click', function () {
+    if (S.done) reset();
+    S.running = !S.running; btnPlay.textContent = S.running ? 'Pause' : 'Play'; btnPush.disabled = !S.running;
+    if (S.running) requestAnimationFrame(frame);
+  });
+  btnPush.addEventListener('click', function () { if (S.running && !S.done) { S.push = P.pushDur; S.pushT.push(S.t); } });
+  btnReset.addEventListener('click', function () { S.running = false; reset(); });
+  chkAdapt.addEventListener('change', function () { S.running = false; reset(); });
+  var ro = new ResizeObserver(function () { draw(); }); ro.observe(scene); ro.observe(tauCv); ro.observe(phCv);
+  window.__otsaSim = { P: P, ref: refPath, reset: reset, step: step, state: function () { return S; }, push: function () { S.push = P.pushDur; S.pushT.push(S.t); }, draw: draw };
+  reset();
+})();
+</script>
 
 </body>
 </html>
